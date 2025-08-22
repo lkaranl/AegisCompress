@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  
+  <!-- Este arquivo será usado como fallback se o AdwAboutWindow não funcionar -->
+  <object class="GtkWindow" id="about_window">
+    <property name="title" translatable="yes">Sobre AegisCompress</property>
+    <property name="modal">true</property>
+    <property name="default-width">400</property>
+    <property name="default-height">500</property>
+    <property name="resizable">false</property>
+    
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">24</property>
+        <property name="margin-top">24</property>
+        <property name="margin-bottom">24</property>
+        <property name="margin-start">24</property>
+        <property name="margin-end">24</property>
+        
+        <child>
+          <object class="GtkImage">
+            <property name="icon-name">com.github.aegiscompress</property>
+            <property name="icon-size">large</property>
+          </object>
+        </child>
+        
+        <child>
+          <object class="GtkLabel">
+            <property name="label">AegisCompress</property>
+            <property name="css-classes">title-1</property>
+          </object>
+        </child>
+        
+        <child>
+          <object class="GtkLabel">
+            <property name="label" translatable="yes">Comprima, descomprima e compare métodos de compressão</property>
+            <property name="css-classes">dim-label</property>
+            <property name="wrap">true</property>
+            <property name="justify">center</property>
+          </object>
+        </child>
+        
+        <child>
+          <object class="GtkLabel">
+            <property name="label">Versão 1.0.0</property>
+            <property name="css-classes">caption</property>
+          </object>
+        </child>
+        
+        <child>
+          <object class="GtkLabel">
+            <property name="label">© 2024 AegisCompress Team</property>
+            <property name="css-classes">caption</property>
+          </object>
+        </child>
+        
+        <child>
+          <object class="GtkButton">
+            <property name="label" translatable="yes">Fechar</property>
+            <property name="halign">center</property>
+            <signal name="clicked" handler="gtk_window_destroy" object="about_window" swapped="true"/>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

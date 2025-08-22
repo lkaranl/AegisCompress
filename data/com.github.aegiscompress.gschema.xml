@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="aegiscompress">
+  <schema id="com.github.aegiscompress" path="/com/github/aegiscompress/">
+    
+    <!-- Configurações gerais -->
+    <key name="window-width" type="i">
+      <default>800</default>
+      <summary>Largura da janela</summary>
+      <description>A largura padrão da janela principal</description>
+    </key>
+    
+    <key name="window-height" type="i">
+      <default>600</default>
+      <summary>Altura da janela</summary>
+      <description>A altura padrão da janela principal</description>
+    </key>
+    
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Janela maximizada</summary>
+      <description>Se a janela deve iniciar maximizada</description>
+    </key>
+    
+    <!-- Diretórios -->
+    <key name="default-output-directory" type="s">
+      <default>""</default>
+      <summary>Diretório padrão de saída</summary>
+      <description>O diretório padrão onde salvar arquivos comprimidos</description>
+    </key>
+    
+    <key name="temp-directory-cleanup-days" type="i">
+      <default>7</default>
+      <summary>Dias para limpeza de temporários</summary>
+      <description>Número de dias antes de limpar arquivos temporários automaticamente</description>
+    </key>
+    
+    <!-- Configurações de compressão -->
+    <key name="default-compression-level" type="i">
+      <default>6</default>
+      <summary>Nível de compressão padrão</summary>
+      <description>O nível de compressão padrão a ser usado (1-9)</description>
+    </key>
+    
+    <key name="default-threads" type="i">
+      <default>0</default>
+      <summary>Número de threads padrão</summary>
+      <description>Número de threads para compressão (0 = automático)</description>
+    </key>
+    
+    <!-- Formatos habilitados -->
+    <key name="enable-zip" type="b">
+      <default>true</default>
+      <summary>Habilitar ZIP</summary>
+      <description>Se o formato ZIP deve estar disponível</description>
+    </key>
+    
+    <key name="enable-tar-gz" type="b">
+      <default>true</default>
+      <summary>Habilitar TAR.GZ</summary>
+      <description>Se o formato TAR.GZ deve estar disponível</description>
+    </key>
+    
+    <key name="enable-tar-xz" type="b">
+      <default>true</default>
+      <summary>Habilitar TAR.XZ</summary>
+      <description>Se o formato TAR.XZ deve estar disponível</description>
+    </key>
+    
+    <key name="enable-zstd" type="b">
+      <default>true</default>
+      <summary>Habilitar ZSTD</summary>
+      <description>Se o formato ZSTD deve estar disponível</description>
+    </key>
+    
+    <!-- Interface -->
+    <key name="show-advanced-options" type="b">
+      <default>false</default>
+      <summary>Mostrar opções avançadas</summary>
+      <description>Se as opções avançadas devem ser exibidas por padrão</description>
+    </key>
+    
+  </schema>
+</schemalist>

@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  
+  <template class="AegisWindow" parent="AdwApplicationWindow">
+    <property name="default-width">800</property>
+    <property name="default-height">600</property>
+    <property name="title" translatable="yes">AegisCompress</property>
+    
+    <!-- Conteúdo Principal -->
+    <property name="content">
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <child>
+          <object class="GtkBox" id="main_box">
+            <property name="orientation">vertical</property>
+            <property name="spacing">0</property>
+            
+            <!-- Header Bar -->
+            <child>
+              <object class="AdwHeaderBar" id="header_bar">
+                <child type="start">
+                  <object class="GtkButton" id="select_files_button">
+                    <property name="icon-name">document-open-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Selecionar arquivos</property>
+                    <signal name="clicked" handler="on_select_files_clicked"/>
+                  </object>
+                </child>
+                
+                <child type="end">
+                  <object class="GtkMenuButton" id="menu_button">
+                    <property name="icon-name">open-menu-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Menu principal</property>
+                    <property name="menu-model">primary_menu</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <!-- Área de Drop Zone -->
+            <child>
+              <object class="AdwClamp">
+                <property name="maximum-size">800</property>
+                <property name="margin-top">24</property>
+                <property name="margin-bottom">24</property>
+                <property name="margin-start">24</property>
+                <property name="margin-end">24</property>
+                
+                <child>
+                  <object class="GtkBox" id="content_box">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">24</property>
+                    
+                    <!-- Drop Zone -->
+                    <child>
+                      <object class="GtkFrame" id="drop_zone">
+                        <property name="css-classes">card</property>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">16</property>
+                            <property name="margin-top">48</property>
+                            <property name="margin-bottom">48</property>
+                            <property name="margin-start">24</property>
+                            <property name="margin-end">24</property>
+                            <property name="halign">center</property>
+                            
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">folder-drag-accept-symbolic</property>
+                                <property name="icon-size">large</property>
+                                <property name="css-classes">dim-label</property>
+                              </object>
+                            </child>
+                            
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label" translatable="yes">Arraste arquivos ou pastas aqui</property>
+                                <property name="css-classes">title-2</property>
+                              </object>
+                            </child>
+                            
+                            <child>
+                              <object class="GtkLabel" id="drop_zone_subtitle">
+                                <property name="label" translatable="yes">ou clique para selecionar</property>
+                                <property name="css-classes">dim-label</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    
+                    <!-- Lista de Arquivos -->
+                    <child>
+                      <object class="GtkScrolledWindow" id="files_scroll">
+                        <property name="visible">false</property>
+                        <property name="vexpand">true</property>
+                        <property name="min-content-height">200</property>
+                        <child>
+                          <object class="GtkListView" id="files_list">
+                            <property name="css-classes">boxed-list</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    
+                    <!-- Configurações -->
+                    <child>
+                      <object class="AdwPreferencesGroup" id="settings_group">
+                        <property name="visible">false</property>
+                        <property name="title" translatable="yes">Configurações</property>
+                        
+                        <!-- Modo de Operação -->
+                        <child>
+                          <object class="AdwComboRow" id="operation_mode">
+                            <property name="title" translatable="yes">Operação</property>
+                            <property name="subtitle" translatable="yes">Escolha o que fazer com os arquivos</property>
+                            <property name="model">
+                              <object class="GtkStringList">
+                                <items>
+                                  <item translatable="yes">Comprimir</item>
+                                  <item translatable="yes">Descomprimir</item>
+                                  <item translatable="yes">Benchmark</item>
+                                </items>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        
+                        <!-- Formato de Compressão -->
+                        <child>
+                          <object class="AdwComboRow" id="compression_format">
+                            <property name="title" translatable="yes">Formato</property>
+                            <property name="subtitle" translatable="yes">Formato de compressão desejado</property>
+                            <property name="model">
+                              <object class="GtkStringList">
+                                <items>
+                                  <item>ZIP</item>
+                                  <item>TAR.GZ</item>
+                                  <item>TAR.XZ</item>
+                                  <item>ZSTD</item>
+                                </items>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        
+                        <!-- Nível de Compressão -->
+                        <child>
+                          <object class="AdwActionRow" id="compression_level">
+                            <property name="title" translatable="yes">Nível de compressão</property>
+                            <property name="subtitle" translatable="yes">Maior = mais compressão, menor = mais rápido</property>
+                            <child type="suffix">
+                              <object class="GtkSpinButton">
+                                <property name="adjustment">
+                                  <object class="GtkAdjustment">
+                                    <property name="lower">1</property>
+                                    <property name="upper">9</property>
+                                    <property name="value">6</property>
+                                    <property name="step-increment">1</property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        
+                        <!-- Diretório de Saída -->
+                        <child>
+                          <object class="AdwActionRow" id="output_directory">
+                            <property name="title" translatable="yes">Diretório de saída</property>
+                            <property name="activatable">true</property>
+                            <signal name="activated" handler="on_select_output_directory"/>
+                            <child>
+                              <object class="GtkLabel" id="output_path_label">
+                                <property name="label" translatable="yes">Escolha onde salvar os arquivos</property>
+                                <property name="css-classes">dim-label</property>
+                                <property name="ellipsize">middle</property>
+                                <property name="xalign">0</property>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">folder-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    
+                    <!-- Botões de Ação -->
+                    <child>
+                      <object class="GtkBox" id="action_buttons">
+                        <property name="visible">false</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">12</property>
+                        <property name="halign">center</property>
+                        
+                        <child>
+                          <object class="GtkButton" id="clear_button">
+                            <property name="label" translatable="yes">Limpar</property>
+                            <signal name="clicked" handler="on_clear_clicked"/>
+                          </object>
+                        </child>
+                        
+                        <child>
+                          <object class="GtkButton" id="start_button">
+                            <property name="label" translatable="yes">Iniciar</property>
+                            <property name="css-classes">suggested-action</property>
+                            <signal name="clicked" handler="on_start_clicked"/>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    
+                    <!-- Progresso -->
+                    <child>
+                      <object class="GtkBox" id="progress_page">
+                        <property name="visible">false</property>
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">24</property>
+                        <property name="halign">center</property>
+                        <property name="valign">center</property>
+                        <property name="vexpand">true</property>
+                        
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Processando...</property>
+                            <property name="css-classes">title-2</property>
+                          </object>
+                        </child>
+                        
+                        <child>
+                          <object class="GtkLabel" id="progress_description">
+                            <property name="label" translatable="yes">Aguarde enquanto processamos seus arquivos</property>
+                            <property name="css-classes">dim-label</property>
+                          </object>
+                        </child>
+                        
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">16</property>
+                            <property name="halign">center</property>
+                            
+                            <child>
+                              <object class="GtkProgressBar" id="progress_bar">
+                                <property name="width-request">300</property>
+                              </object>
+                            </child>
+                            
+                            <child>
+                              <object class="GtkButton" id="cancel_button">
+                                <property name="label" translatable="yes">Cancelar</property>
+                                <signal name="clicked" handler="on_cancel_clicked"/>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    
+                    <!-- Resultados -->
+                    <child>
+                      <object class="GtkBox" id="results_box">
+                        <property name="visible">false</property>
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">16</property>
+                        
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Resultados</property>
+                            <property name="css-classes">title-2</property>
+                            <property name="halign">start</property>
+                          </object>
+                        </child>
+                        
+                        <child>
+                          <object class="GtkScrolledWindow">
+                            <property name="min-content-height">200</property>
+                            <child>
+                              <object class="GtkListView" id="results_list">
+                                <property name="css-classes">boxed-list</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">12</property>
+                            <property name="halign">center</property>
+                            
+                            <child>
+                              <object class="GtkButton" id="export_csv_button">
+                                <property name="label" translatable="yes">Exportar CSV</property>
+                                <signal name="clicked" handler="on_export_csv_clicked"/>
+                              </object>
+                            </child>
+                            
+                            <child>
+                              <object class="GtkButton" id="export_json_button">
+                                <property name="label" translatable="yes">Exportar JSON</property>
+                                <signal name="clicked" handler="on_export_json_clicked"/>
+                              </object>
+                            </child>
+                            
+                            <child>
+                              <object class="GtkButton" id="new_operation_button">
+                                <property name="label" translatable="yes">Nova Operação</property>
+                                <property name="css-classes">suggested-action</property>
+                                <signal name="clicked" handler="on_new_operation_clicked"/>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+  
+  <!-- Menu Principal -->
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Preferências</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Atalhos de teclado</attribute>
+        <attribute name="action">win.show-help-overlay</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Sobre</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

@@ -1,0 +1,13 @@
+# Lista de arquivos contendo strings traduzíveis
+src/main.c
+src/aegis-application.c
+src/aegis-window.c
+src/aegis-compression.c
+src/aegis-decompression.c
+src/aegis-benchmark.c
+src/aegis-preferences.c
+src/aegis-utils.c
+data/com.github.aegiscompress.desktop.in
+data/com.github.aegiscompress.appdata.xml.in
+data/ui/window.ui
+data/ui/preferences.ui

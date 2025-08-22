@@ -1,0 +1,110 @@
+# Portuguese (Brazil) translations for AegisCompress
+# Copyright (C) 2024 AegisCompress Team
+# This file is distributed under the same license as the AegisCompress package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AegisCompress 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 12:00+0000\n"
+"PO-Revision-Date: 2024-01-01 12:00-0300\n"
+"Last-Translator: AegisCompress Team\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "AegisCompress"
+msgstr "AegisCompress"
+
+msgid "Selecionar arquivos"
+msgstr "Selecionar arquivos"
+
+msgid "Menu principal"
+msgstr "Menu principal"
+
+msgid "Arraste arquivos ou pastas aqui"
+msgstr "Arraste arquivos ou pastas aqui"
+
+msgid "ou clique para selecionar"
+msgstr "ou clique para selecionar"
+
+msgid "Configurações"
+msgstr "Configurações"
+
+msgid "Operação"
+msgstr "Operação"
+
+msgid "Escolha o que fazer com os arquivos"
+msgstr "Escolha o que fazer com os arquivos"
+
+msgid "Comprimir"
+msgstr "Comprimir"
+
+msgid "Descomprimir"
+msgstr "Descomprimir"
+
+msgid "Benchmark"
+msgstr "Benchmark"
+
+msgid "Formato"
+msgstr "Formato"
+
+msgid "Formato de compressão desejado"
+msgstr "Formato de compressão desejado"
+
+msgid "Nível de compressão"
+msgstr "Nível de compressão"
+
+msgid "Maior = mais compressão, menor = mais rápido"
+msgstr "Maior = mais compressão, menor = mais rápido"
+
+msgid "Diretório de saída"
+msgstr "Diretório de saída"
+
+msgid "Escolha onde salvar os arquivos"
+msgstr "Escolha onde salvar os arquivos"
+
+msgid "Limpar"
+msgstr "Limpar"
+
+msgid "Iniciar"
+msgstr "Iniciar"
+
+msgid "Processando..."
+msgstr "Processando..."
+
+msgid "Aguarde enquanto processamos seus arquivos"
+msgstr "Aguarde enquanto processamos seus arquivos"
+
+msgid "Cancelar"
+msgstr "Cancelar"
+
+msgid "Resultados"
+msgstr "Resultados"
+
+msgid "Exportar CSV"
+msgstr "Exportar CSV"
+
+msgid "Exportar JSON"
+msgstr "Exportar JSON"
+
+msgid "Nova Operação"
+msgstr "Nova Operação"
+
+msgid "Preferências"
+msgstr "Preferências"
+
+msgid "Atalhos de teclado"
+msgstr "Atalhos de teclado"
+
+msgid "Sobre"
+msgstr "Sobre"
+
+msgid "Comprima, descomprima e compare métodos de compressão"
+msgstr "Comprima, descomprima e compare métodos de compressão"
+
+msgid "Compression Tool"
+msgstr "Ferramenta de Compressão"

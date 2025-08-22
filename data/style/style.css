@@ -1,0 +1,83 @@
+/* Estilos personalizados para AegisCompress */
+
+/* Drop Zone */
+.drop-zone {
+  border: 2px dashed @borders;
+  border-radius: 12px;
+  transition: all 200ms ease;
+}
+
+.drop-zone:hover {
+  border-color: @accent_color;
+  background-color: alpha(@accent_color, 0.1);
+}
+
+.drop-zone.drag-over {
+  border-color: @accent_color;
+  background-color: alpha(@accent_color, 0.2);
+  border-style: solid;
+}
+
+/* Lista de arquivos */
+.file-list row {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 2px 0;
+}
+
+/* Resultados de benchmark */
+.benchmark-result {
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+  background-color: @card_bg_color;
+  border: 1px solid @borders;
+}
+
+.benchmark-result.best-compression {
+  border-color: @success_color;
+  background-color: alpha(@success_color, 0.1);
+}
+
+.benchmark-result.fastest {
+  border-color: @accent_color;
+  background-color: alpha(@accent_color, 0.1);
+}
+
+.benchmark-result.best-balance {
+  border-color: @warning_color;
+  background-color: alpha(@warning_color, 0.1);
+}
+
+/* Indicadores de status */
+.status-indicator {
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+
+.status-indicator.success {
+  background-color: @success_color;
+}
+
+.status-indicator.error {
+  background-color: @error_color;
+}
+
+.status-indicator.warning {
+  background-color: @warning_color;
+}
+
+/* Barra de progresso personalizada */
+.compression-progress {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Configurações avançadas */
+.advanced-settings {
+  padding: 12px;
+  background-color: alpha(@view_bg_color, 0.5);
+  border-radius: 8px;
+  margin-top: 12px;
+}

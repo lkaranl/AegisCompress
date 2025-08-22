@@ -1,0 +1,50 @@
+# Build directories
+build/
+_build/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Object files
+*.o
+*.lo
+*.so
+*.a
+
+# Generated files
+config.h
+*.pc
+*.desktop
+*.appdata.xml
+*.gschema.xml.valid
+
+# Translation files
+*.pot
+*.mo
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+
+# Log files
+*.log
+
+# Packages
+*.deb
+*.rpm
+*.tar.gz
+*.tar.xz
+*.zip
+
+# Test output
+test-results/
+coverage/

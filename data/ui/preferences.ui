@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  
+  <template class="AegisPreferences" parent="AdwPreferencesWindow">
+    <property name="title" translatable="yes">Preferências</property>
+    <property name="modal">true</property>
+    <property name="default-width">600</property>
+    <property name="default-height">500</property>
+    
+    <!-- Página Geral -->
+    <child>
+      <object class="AdwPreferencesPage" id="general_page">
+        <property name="title" translatable="yes">Geral</property>
+        <property name="icon-name">preferences-system-symbolic</property>
+        
+        <!-- Grupo de Diretórios -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Diretórios</property>
+            <property name="description" translatable="yes">Configure os diretórios padrão</property>
+            
+            <child>
+              <object class="AdwActionRow" id="default_output_row">
+                <property name="title" translatable="yes">Diretório padrão de saída</property>
+                <property name="subtitle" translatable="yes">Onde salvar arquivos comprimidos por padrão</property>
+                <property name="activatable">true</property>
+                <signal name="activated" handler="on_select_default_output"/>
+                <child type="suffix">
+                  <object class="GtkImage">
+                    <property name="icon-name">folder-symbolic</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <child>
+              <object class="AdwActionRow" id="cleanup_days_row">
+                <property name="title" translatable="yes">Limpeza de temporários</property>
+                <property name="subtitle" translatable="yes">Dias antes de limpar arquivos temporários automaticamente</property>
+                <child type="suffix">
+                  <object class="GtkSpinButton">
+                    <property name="adjustment">
+                      <object class="GtkAdjustment">
+                        <property name="lower">1</property>
+                        <property name="upper">30</property>
+                        <property name="value">7</property>
+                        <property name="step-increment">1</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        
+        <!-- Grupo de Compressão -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Compressão</property>
+            <property name="description" translatable="yes">Configurações padrão para compressão</property>
+            
+            <child>
+              <object class="AdwActionRow" id="default_level_row">
+                <property name="title" translatable="yes">Nível de compressão padrão</property>
+                <property name="subtitle" translatable="yes">Nível usado quando não especificado (1=rápido, 9=máximo)</property>
+                <child type="suffix">
+                  <object class="GtkSpinButton">
+                    <property name="adjustment">
+                      <object class="GtkAdjustment">
+                        <property name="lower">1</property>
+                        <property name="upper">9</property>
+                        <property name="value">6</property>
+                        <property name="step-increment">1</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <child>
+              <object class="AdwActionRow" id="default_threads_row">
+                <property name="title" translatable="yes">Threads padrão</property>
+                <property name="subtitle" translatable="yes">Número de threads para compressão (0=automático)</property>
+                <child type="suffix">
+                  <object class="GtkSpinButton">
+                    <property name="adjustment">
+                      <object class="GtkAdjustment">
+                        <property name="lower">0</property>
+                        <property name="upper">32</property>
+                        <property name="value">0</property>
+                        <property name="step-increment">1</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        
+        <!-- Grupo de Formatos -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Formatos suportados</property>
+            <property name="description" translatable="yes">Ative ou desative formatos de compressão</property>
+            
+            <child>
+              <object class="AdwActionRow" id="enable_zip_row">
+                <property name="title">ZIP</property>
+                <property name="subtitle" translatable="yes">Formato ZIP padrão</property>
+                <child type="suffix">
+                  <object class="GtkSwitch">
+                    <property name="active">true</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <child>
+              <object class="AdwActionRow" id="enable_tar_gz_row">
+                <property name="title">TAR.GZ</property>
+                <property name="subtitle" translatable="yes">Arquivo TAR comprimido com Gzip</property>
+                <child type="suffix">
+                  <object class="GtkSwitch">
+                    <property name="active">true</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <child>
+              <object class="AdwActionRow" id="enable_tar_xz_row">
+                <property name="title">TAR.XZ</property>
+                <property name="subtitle" translatable="yes">Arquivo TAR comprimido com XZ</property>
+                <child type="suffix">
+                  <object class="GtkSwitch">
+                    <property name="active">true</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <child>
+              <object class="AdwActionRow" id="enable_zstd_row">
+                <property name="title">ZSTD</property>
+                <property name="subtitle" translatable="yes">Compressão Zstandard moderna</property>
+                <child type="suffix">
+                  <object class="GtkSwitch">
+                    <property name="active">true</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    
+    <!-- Página Interface -->
+    <child>
+      <object class="AdwPreferencesPage" id="interface_page">
+        <property name="title" translatable="yes">Interface</property>
+        <property name="icon-name">applications-graphics-symbolic</property>
+        
+        <!-- Grupo de Aparência -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Aparência</property>
+            
+            <child>
+              <object class="AdwActionRow" id="show_advanced_row">
+                <property name="title" translatable="yes">Mostrar opções avançadas</property>
+                <property name="subtitle" translatable="yes">Exibir configurações avançadas por padrão</property>
+                <child type="suffix">
+                  <object class="GtkSwitch">
+                    <property name="active">false</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

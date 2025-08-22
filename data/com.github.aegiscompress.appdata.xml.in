@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.github.aegiscompress</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>AegisCompress</name>
+  <summary>Comprima, descomprima e compare métodos de compressão</summary>
+  <summary xml:lang="en">Compress, decompress and compare compression methods</summary>
+  
+  <description>
+    <p>
+      AegisCompress é um aplicativo GNOME nativo que permite comprimir, descomprimir e comparar 
+      diferentes métodos de compressão de forma local e simples. Suporta os formatos ZIP, TAR.GZ, 
+      TAR.XZ e ZSTD com interface drag-and-drop intuitiva.
+    </p>
+    <p xml:lang="en">
+      AegisCompress is a native GNOME application that allows you to compress, decompress and 
+      compare different compression methods locally and simply. Supports ZIP, TAR.GZ, TAR.XZ 
+      and ZSTD formats with intuitive drag-and-drop interface.
+    </p>
+    
+    <p>Características principais:</p>
+    <ul>
+      <li>Interface drag-and-drop para arquivos e pastas</li>
+      <li>Suporte a ZIP, TAR.GZ, TAR.XZ e ZSTD</li>
+      <li>Benchmark automático com ranking de performance</li>
+      <li>Exportação de relatórios em CSV e JSON</li>
+      <li>Operação completamente local, sem dependências de rede</li>
+      <li>Interface nativa GNOME com suporte a temas claro/escuro</li>
+    </ul>
+  </description>
+  
+  <screenshots>
+    <screenshot type="default">
+      <caption>Interface principal do AegisCompress</caption>
+    </screenshot>
+  </screenshots>
+  
+  <url type="homepage">https://github.com/aegiscompress/aegiscompress</url>
+  <url type="bugtracker">https://github.com/aegiscompress/aegiscompress/issues</url>
+  
+  <provides>
+    <binary>aegiscompress</binary>
+  </provides>
+  
+  <releases>
+    <release version="1.0.0" date="2024-01-01">
+      <description>
+        <p>Versão inicial do AegisCompress</p>
+      </description>
+    </release>
+  </releases>
+  
+  <content_rating type="oars-1.1" />
+</component>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=AegisCompress
+Comment=Comprima, descomprima e compare métodos de compressão
+Comment[en]=Compress, decompress and compare compression methods
+GenericName=Compression Tool
+GenericName[en]=Compression Tool
+Exec=aegiscompress %F
+Icon=com.github.aegiscompress
+Terminal=false
+Type=Application
+Categories=Utility;Archiving;GTK;
+StartupNotify=true
+MimeType=application/zip;application/x-tar;application/x-compressed-tar;application/x-xz-compressed-tar;application/zstd;application/x-7z-compressed;application/x-rar-compressed;
+Keywords=compression;archive;zip;tar;zstd;benchmark;

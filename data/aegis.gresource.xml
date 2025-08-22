@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/com/github/aegiscompress">
+    <file compressed="true">ui/window.ui</file>
+    <file compressed="true">ui/preferences.ui</file>
+    <file compressed="true">ui/about.ui</file>
+    <file compressed="true">style/style.css</file>
+  </gresource>
+</gresources>

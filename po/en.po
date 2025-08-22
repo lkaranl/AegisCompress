@@ -1,0 +1,110 @@
+# English translations for AegisCompress
+# Copyright (C) 2024 AegisCompress Team
+# This file is distributed under the same license as the AegisCompress package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AegisCompress 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 12:00+0000\n"
+"PO-Revision-Date: 2024-01-01 12:00+0000\n"
+"Last-Translator: AegisCompress Team\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "AegisCompress"
+msgstr "AegisCompress"
+
+msgid "Selecionar arquivos"
+msgstr "Select files"
+
+msgid "Menu principal"
+msgstr "Main menu"
+
+msgid "Arraste arquivos ou pastas aqui"
+msgstr "Drag files or folders here"
+
+msgid "ou clique para selecionar"
+msgstr "or click to select"
+
+msgid "Configurações"
+msgstr "Settings"
+
+msgid "Operação"
+msgstr "Operation"
+
+msgid "Escolha o que fazer com os arquivos"
+msgstr "Choose what to do with the files"
+
+msgid "Comprimir"
+msgstr "Compress"
+
+msgid "Descomprimir"
+msgstr "Decompress"
+
+msgid "Benchmark"
+msgstr "Benchmark"
+
+msgid "Formato"
+msgstr "Format"
+
+msgid "Formato de compressão desejado"
+msgstr "Desired compression format"
+
+msgid "Nível de compressão"
+msgstr "Compression level"
+
+msgid "Maior = mais compressão, menor = mais rápido"
+msgstr "Higher = more compression, lower = faster"
+
+msgid "Diretório de saída"
+msgstr "Output directory"
+
+msgid "Escolha onde salvar os arquivos"
+msgstr "Choose where to save files"
+
+msgid "Limpar"
+msgstr "Clear"
+
+msgid "Iniciar"
+msgstr "Start"
+
+msgid "Processando..."
+msgstr "Processing..."
+
+msgid "Aguarde enquanto processamos seus arquivos"
+msgstr "Please wait while we process your files"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Resultados"
+msgstr "Results"
+
+msgid "Exportar CSV"
+msgstr "Export CSV"
+
+msgid "Exportar JSON"
+msgstr "Export JSON"
+
+msgid "Nova Operação"
+msgstr "New Operation"
+
+msgid "Preferências"
+msgstr "Preferences"
+
+msgid "Atalhos de teclado"
+msgstr "Keyboard shortcuts"
+
+msgid "Sobre"
+msgstr "About"
+
+msgid "Comprima, descomprima e compare métodos de compressão"
+msgstr "Compress, decompress and compare compression methods"
+
+msgid "Compression Tool"
+msgstr "Compression Tool"
